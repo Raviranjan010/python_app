@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — PyMaster</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14; --surface: #0d1421; --card: #111927; --border: #1e2d45;
+  --accent: #f97316; --accent2: #06b6d4; --accent3: #a78bfa;
+  --text: #e8edf5; --muted: #6b7fa3; --code-bg: #0a1628;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+nav { display: flex; align-items: center; justify-content: space-between; padding: 0 48px; height: 64px; background: rgba(8,12,20,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.nav-logo { font-family: 'Syne',sans-serif; font-weight: 800; font-size: 20px; color: var(--text); text-decoration: none; }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 16px; border-radius: 6px; transition: all 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--border); }
+.nav-cta { background: var(--accent) !important; color: #000 !important; font-weight: 600 !important; }
+
+.page-hero { padding: 80px 48px 60px; max-width: 1200px; margin: 0 auto; }
+.breadcrumb { font-family: 'Space Mono',monospace; font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.page-hero h1 { font-family: 'Syne',sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px; }
+.page-hero p { color: var(--muted); font-size: 18px; line-height: 1.65; max-width: 600px; }
+
+.filter-row {
+  max-width: 1200px;
+  margin: 0 48px 40px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: 'Space Mono',monospace;
+  font-size: 12px;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(249,115,22,0.07);
+}
+
+.projects-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.proj-card {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 32px;
+  align-items: start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 36px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s;
+}
+.proj-card:hover {
+  border-color: var(--accent2);
+  box-shadow: 0 8px 40px rgba(6,182,212,0.08);
+  transform: translateY(-2px);
+}
+
+.proj-badge {
+  font-family: 'Space Mono',monospace;
+  font-size: 10px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.badge-beginner { background: rgba(34,197,94,0.1); color: #22c55e; border: 1px solid rgba(34,197,94,0.2); }
+.badge-inter { background: rgba(249,115,22,0.1); color: var(--accent); border: 1px solid rgba(249,115,22,0.2); }
+.badge-advanced { background: rgba(167,139,250,0.1); color: var(--accent3); border: 1px solid rgba(167,139,250,0.2); }
+
+.proj-title { font-family: 'Syne',sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 12px; }
+.proj-desc { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 20px; }
+
+.proj-learns { margin-bottom: 20px; }
+.proj-learns h4 { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-family: 'Space Mono',monospace; }
+.learns-list { display: flex; flex-direction: column; gap: 6px; }
+.learn-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.learn-item::before { content: '→'; color: var(--accent); font-size: 12px; }
+
+.proj-stack { display: flex; gap: 8px; flex-wrap: wrap; }
+.stack-pill { font-family: 'Space Mono',monospace; font-size: 10px; padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--accent2); }
+
+.proj-sidebar { display: flex; flex-direction: column; gap: 12px; }
+
+.proj-meta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+}
+.meta-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.meta-row:last-child { border-bottom: none; }
+.meta-label { color: var(--muted); }
+.meta-value { color: var(--text); font-weight: 500; }
+
+.proj-actions { display: flex; flex-direction: column; gap: 8px; }
+.btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #000; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 8px; text-decoration: none; transition: all 0.2s; }
+.btn-primary:hover { background: #ea6f0f; }
+.btn-ghost { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text); font-size: 14px; font-weight: 500; text-decoration: none; padding: 12px; border: 1px solid var(--border); border-radius: 8px; transition: all 0.2s; }
+.btn-ghost:hover { border-color: var(--muted); background: var(--surface); }
+
+@media (max-width: 900px) {
+  .proj-card { grid-template-columns: 1fr; }
+  nav { padding: 0 20px; } .nav-links { display: none; }
+  .page-hero { padding: 48px 20px 40px; } .page-hero h1 { font-size: 32px; }
+  .projects-list { padding: 0 20px 60px; }
+  .filter-row { margin: 0 20px 32px; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">Py<span>Master</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="curriculum.html">Curriculum</a>
+    <a href="notes.html">Notes</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="github.html">GitHub</a>
+    <a href="curriculum.html" class="nav-cta">Start Learning →</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Projects</div>
+  <h1>Real Projects</h1>
+  <p>Build things that actually work. Each project is designed to make the concepts stick — and give you something to put on your portfolio.</p>
+</div>
+
+<div class="filter-row">
+  <button class="filter-btn active">All</button>
+  <button class="filter-btn">Beginner</button>
+  <button class="filter-btn">Intermediate</button>
+  <button class="filter-btn">Advanced</button>
+</div>
+
+<div class="projects-list">
+
+  <!-- PROJECT 1 -->
+  <div class="proj-card">
+    <div>
+      <span class="proj-badge badge-beginner">Beginner</span>
+      <div class="proj-title">CLI Task Manager</div>
+      <div class="proj-desc">Build a fully functional to-do app that runs in your terminal. Manage tasks, mark them complete, and persist data between sessions using JSON files.</div>
+      <div class="proj-learns">
+        <h4>What you'll practice</h4>
+        <div class="learns-list">
+          <div class="learn-item">File I/O with JSON persistence</div>
+          <div class="learn-item">OOP: Task and TaskManager classes</div>
+          <div class="learn-item">argparse for CLI argument handling</div>
+          <div class="learn-item">Exception handling and edge cases</div>
+        </div>
+      </div>
+      <div class="proj-stack">
+        <span class="stack-pill">Python</span>
+        <span class="stack-pill">argparse</span>
+        <span class="stack-pill">JSON</span>
+        <span class="stack-pill">OOP</span>
+      </div>
+    </div>
+    <div class="proj-sidebar">
+      <div class="proj-meta">
+        <div class="meta-row"><span class="meta-label">Level</span><span class="meta-value">Beginner</span></div>
+        <div class="meta-row"><span class="meta-label">Modules</span><span class="meta-value">01–07</span></div>
+        <div class="meta-row"><span class="meta-label">Est. Time</span><span class="meta-value">4–6 hours</span></div>
+        <div class="meta-row"><span class="meta-label">Files</span><span class="meta-value">3 .py files</span></div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/yourusername/pymaster/tree/main/05-projects/cli-task-manager" target="_blank" class="btn-primary">View Code on GitHub</a>
+        <a href="curriculum.html#basics" class="btn-ghost">Prerequisites →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="proj-card">
+    <div>
+      <span class="proj-badge badge-inter">Intermediate</span>
+      <div class="proj-title">Web Scraper + Rich Dashboard</div>
+      <div class="proj-desc">Scrape live data from a website using BeautifulSoup, process it, and display a beautiful terminal dashboard using the Rich library.</div>
+      <div class="proj-learns">
+        <h4>What you'll practice</h4>
+        <div class="learns-list">
+          <div class="learn-item">HTTP requests with requests library</div>
+          <div class="learn-item">HTML parsing with BeautifulSoup</div>
+          <div class="learn-item">Terminal UI with Rich</div>
+          <div class="learn-item">Rate limiting and ethical scraping</div>
+        </div>
+      </div>
+      <div class="proj-stack">
+        <span class="stack-pill">requests</span>
+        <span class="stack-pill">BeautifulSoup</span>
+        <span class="stack-pill">rich</span>
+        <span class="stack-pill">asyncio</span>
+      </div>
+    </div>
+    <div class="proj-sidebar">
+      <div class="proj-meta">
+        <div class="meta-row"><span class="meta-label">Level</span><span class="meta-value">Intermediate</span></div>
+        <div class="meta-row"><span class="meta-label">Modules</span><span class="meta-value">03–09</span></div>
+        <div class="meta-row"><span class="meta-label">Est. Time</span><span class="meta-value">6–10 hours</span></div>
+        <div class="meta-row"><span class="meta-label">Files</span><span class="meta-value">5 .py files</span></div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/yourusername/pymaster/tree/main/05-projects/web-scraper" target="_blank" class="btn-primary">View Code on GitHub</a>
+        <a href="curriculum.html#advanced" class="btn-ghost">Prerequisites →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="proj-card">
+    <div>
+      <span class="proj-badge badge-inter">Intermediate</span>
+      <div class="proj-title">REST API with FastAPI</div>
+      <div class="proj-desc">Build a production-ready REST API with JWT authentication, SQLAlchemy ORM, Pydantic validation, and auto-generated OpenAPI docs.</div>
+      <div class="proj-learns">
+        <h4>What you'll practice</h4>
+        <div class="learns-list">
+          <div class="learn-item">FastAPI routing and dependency injection</div>
+          <div class="learn-item">SQLAlchemy ORM with SQLite/PostgreSQL</div>
+          <div class="learn-item">JWT authentication with python-jose</div>
+          <div class="learn-item">Pydantic schemas and validation</div>
+        </div>
+      </div>
+      <div class="proj-stack">
+        <span class="stack-pill">FastAPI</span>
+        <span class="stack-pill">SQLAlchemy</span>
+        <span class="stack-pill">Pydantic</span>
+        <span class="stack-pill">JWT</span>
+        <span class="stack-pill">uvicorn</span>
+      </div>
+    </div>
+    <div class="proj-sidebar">
+      <div class="proj-meta">
+        <div class="meta-row"><span class="meta-label">Level</span><span class="meta-value">Intermediate</span></div>
+        <div class="meta-row"><span class="meta-label">Modules</span><span class="meta-value">05–12</span></div>
+        <div class="meta-row"><span class="meta-label">Est. Time</span><span class="meta-value">10–16 hours</span></div>
+        <div class="meta-row"><span class="meta-label">Files</span><span class="meta-value">8 .py files</span></div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/yourusername/pymaster/tree/main/05-projects/fastapi-rest" target="_blank" class="btn-primary">View Code on GitHub</a>
+        <a href="curriculum.html#api" class="btn-ghost">Prerequisites →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="proj-card">
+    <div>
+      <span class="proj-badge badge-advanced">Advanced</span>
+      <div class="proj-title">Full Stack Django Notes App</div>
+      <div class="proj-desc">A complete full-stack web application — users can register, log in, create notes, tag them, and share them. Includes admin panel, deployed with Docker.</div>
+      <div class="proj-learns">
+        <h4>What you'll practice</h4>
+        <div class="learns-list">
+          <div class="learn-item">Django models, views, templates, URLs</div>
+          <div class="learn-item">User authentication and permissions</div>
+          <div class="learn-item">PostgreSQL with Django ORM</div>
+          <div class="learn-item">Dockerizing a Django application</div>
+          <div class="learn-item">Deploying to a cloud server</div>
+        </div>
+      </div>
+      <div class="proj-stack">
+        <span class="stack-pill">Django</span>
+        <span class="stack-pill">PostgreSQL</span>
+        <span class="stack-pill">Docker</span>
+        <span class="stack-pill">nginx</span>
+        <span class="stack-pill">gunicorn</span>
+      </div>
+    </div>
+    <div class="proj-sidebar">
+      <div class="proj-meta">
+        <div class="meta-row"><span class="meta-label">Level</span><span class="meta-value">Advanced</span></div>
+        <div class="meta-row"><span class="meta-label">Modules</span><span class="meta-value">All</span></div>
+        <div class="meta-row"><span class="meta-label">Est. Time</span><span class="meta-value">20–30 hours</span></div>
+        <div class="meta-row"><span class="meta-label">Files</span><span class="meta-value">20+ files</span></div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/yourusername/pymaster/tree/main/05-projects/django-notes-app" target="_blank" class="btn-primary">View Code on GitHub</a>
+        <a href="curriculum.html#webdev" class="btn-ghost">Prerequisites →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:var(--surface);border-top:1px solid var(--border);padding:32px 48px;text-align:center;">
+  <p style="color:var(--muted);font-size:14px;">© 2026 PyMaster &mdash; <a href="index.html" style="color:var(--accent);text-decoration:none;">Back to Home</a></p>
+</footer>
+
+<script>
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
